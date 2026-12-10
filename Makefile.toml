@@ -56,7 +56,8 @@ script = "npm run compile"
 
 [tasks.create-vsix.windows]
 cwd = "vscode-dataflex"
-script = "vsce package --target win32-x64"
+env = { VSCE_TARGET = { source = "${CARGO_MAKE_RUST_TARGET_ARCH}", default_value = "win32-x64", mapping = { "x86_64" = "win32-x64", "aarch64" = "win32-arm64" } } }
+script = ["vsce package --target %VSCE_TARGET%"]
 
 [tasks.create-vsix.mac]
 cwd = "vscode-dataflex"
